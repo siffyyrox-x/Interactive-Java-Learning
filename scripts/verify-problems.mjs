@@ -47,7 +47,8 @@ for (const p of PROBLEMS) {
   if (filter && !p.id.includes(filter)) continue;
   const c = engine.compileJava(p.solution);
   if (!c.ok) { fail(p, `reference does not compile in the engine: line ${c.error.line}: ${c.error.message}`); continue; }
-  if (p.starter) { const s = engine.compileJava(p.starter); if (!s.ok) fail(p, `starter does not compile: ${s.error.message}`); }
+  const fixTask = (p.tags ?? []).includes('fix the code');
+  if (p.starter && !fixTask) { const s = engine.compileJava(p.starter); if (!s.ok) fail(p, `starter does not compile: ${s.error.message}`); }
   if (!p.hints?.length) fail(p, 'no hints');
   if (p.rules) {
     const v = checkRules(p.solution, p.rules);
@@ -56,7 +57,7 @@ for (const p of PROBLEMS) {
   if (p.restrictions?.length && !p.rules) console.log(`  note: ${p.id} lists restrictions but enforces no rules`);
 
   const inputs = p.kind === 'code' ? [...(p.samples ?? []).map(s => s.input), ...(p.tests ?? [])] : [p.samples?.[0]?.input ?? ''];
-  if (p.kind === 'code' && inputs.length < 3) fail(p, `only ${inputs.length} test inputs`);
+  if (p.kind === 'code' && !fixTask && inputs.length < 3) fail(p, `only ${inputs.length} test inputs`);
   for (const [i, input] of inputs.entries()) {
     const ours = engine.runJava(p.solution, { stdin: input });
     checks++;

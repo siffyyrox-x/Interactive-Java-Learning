@@ -191,8 +191,8 @@ export function ProblemView({ p, nav }: { p: Problem; nav?: { prev?: string; nex
   const solved = !!prog.solved[p.id];
   const bookmarked = prog.bookmarks.includes(p.id);
   return (
-    <div className="stack">
-      <div className="card">
+    <div className={`split${p.kind === 'flowchart' ? ' wide-left' : ''}`}>
+      <div className="card pane-left">
         <div className="spread" style={{ marginBottom: 6 }}>
           <a className="chip" href={href('practice', p.topic)}>← {topicById(p.topic).title}</a>
           <span className="row">
@@ -202,6 +202,9 @@ export function ProblemView({ p, nav }: { p: Problem; nav?: { prev?: string; nex
         </div>
         <ProblemHeader p={p} index={nav?.index} />
         <ProblemStatement p={p} />
+      </div>
+      <div className="stack">
+      <div className="card">
         <h3>{p.kind === 'trace-table' ? 'Your trace' : p.kind === 'trace-output' ? 'Your answer' : 'Your solution'}</h3>
         {p.kind === 'trace-table' ? <TraceWorkspace key={p.id} p={p} /> : p.kind === 'trace-output' ? <OutputWorkspace key={p.id} p={p} /> : <CodeWorkspace key={p.id} p={p} />}
         <h3>Hints</h3>
@@ -221,6 +224,7 @@ export function ProblemView({ p, nav }: { p: Problem; nav?: { prev?: string; nex
           {nav.next ? <a className="btn quiet" href={href('problem', nav.next)}>Next problem →</a> : <span />}
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -30,14 +30,18 @@ export function PracticePage({ topic }: { topic?: TopicId }) {
       <div className="meter green" style={{ margin: '0 0 6px' }}><i style={{ width: `${(solvedHere / Math.max(1, base.length)) * 100}%` }} /></div>
       <p className="mono tiny muted">{solvedHere}/{base.length} solved{t ? <> · <a href={href('learn', t.id)}>read the lesson first</a></> : null}</p>
 
-      <nav className="chips" aria-label="Topics" style={{ marginTop: 14 }}>
+      <div className="with-side" style={{ marginTop: 18 }}>
+      <aside className="side">
+      <span className="eyebrow">Topics</span>
+      <nav className="chips" aria-label="Topics">
         <a className={`chip${!topic ? ' current' : ''}`} href={href('practice')}>All</a>
         {TOPICS.map(x => {
           const n = problemsForTopic(x.id).length, s = problemsForTopic(x.id).filter(y => p.solved[y.id]).length;
           return <a key={x.id} className={`chip${topic === x.id ? ' current' : ''}${s === n && n ? ' done' : ''}`} href={href('practice', x.id)}>{x.short} <span style={{ opacity: .7 }}>{s}/{n}</span></a>;
         })}
       </nav>
-
+      </aside>
+      <div>
       <div className="row" style={{ marginBottom: 14 }}>
         <select value={kind} onChange={e => setKind(e.target.value as typeof kind)} aria-label="Question type">
           <option value="all">All types</option>
@@ -53,6 +57,8 @@ export function PracticePage({ topic }: { topic?: TopicId }) {
         <input type="text" placeholder="Search…" value={q} onChange={e => setQ(e.target.value)} aria-label="Search problems" style={{ flex: 1, minWidth: 120 }} />
       </div>
       <ProblemList ids={list.map(x => x.id)} />
+      </div>
+      </div>
     </main>
   );
 }

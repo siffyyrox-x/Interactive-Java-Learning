@@ -12,8 +12,8 @@ Drawing on this experience, my teaching materials, and the resources I've gather
 
 * **15 Interactive Lessons:** Covers the syllabus from flowcharts to recursion, with simplified explanations, animations, and interactive examples.
 * **Java Execution Visualizer:** Executes code step by step, displaying variable changes, program output, loop iterations, trace tables, arrays, and recursive calls.
-* **149 Practice Problems:** Includes exam-style programming, code tracing, output prediction, and problem-solving questions with automated checking, hints, and explanations.
-* **Midterm and Final Mock Exams:** Structured practice papers with optional timers, randomized questions, and partial marking.
+* **194 Practice Problems:** Includes exam-style programming, code tracing, output prediction, error fixing and problem-solving questions with automated checking, hints, and explanations.
+* **Midterm and Final Mock Exams:** 17 structured practice papers (including the four-question final layout with a fix-the-code task) plus random papers, with optional timers and partial marking.
 * **Java Lab:** Allows students to write, execute, and trace Java programs directly in the browser using the supported Java features.
 * **Progress Tracking:** Records completed lessons, practice performance, and areas requiring improvement. Progress is stored locally in the browser.
 

@@ -100,8 +100,9 @@ export function LabPage() {
         <span className="mono tiny muted">Load an example:</span>
         {EXAMPLES.map(e => <button key={e.name} className="chip" onClick={() => { if (code === e.code || confirm('Replace your code with this example?')) { setCode(e.code); setInput(e.input ?? ''); setRun(null); setViz(null); } }}>{e.name}</button>)}
       </div>
-      <div className="stack">
-        <CodeEditor value={code} onChange={v => { setCode(v); }} errorLine={errLine} title="Main.java" minLines={16} />
+      <div className="split">
+        <div className="pane-left"><CodeEditor value={code} onChange={v => { setCode(v); }} errorLine={errLine} title="Main.java" minLines={22} /></div>
+        <div className="stack">
         <label className="field">Input (what the user types — separate values with spaces or new lines)
           <textarea rows={3} value={input} onChange={e => setInput(e.target.value)} spellCheck={false} />
         </label>
@@ -117,6 +118,7 @@ export function LabPage() {
             One class with static methods (or just statements — they are wrapped in <code>main</code> for you); <code>int long double float char boolean String</code>; arrays including 2-D; <code>if / else / switch / while / do-while / for / for-each / break / continue</code>; <code>Scanner</code> (nextInt, nextDouble, next, nextLine, hasNext…); <code>String</code> and <code>StringBuilder</code> methods, <code>Math</code>, <code>Integer / Double / Character</code> helpers, <code>printf / String.format</code>, recursion. Classes, objects and collections are outside the course and not supported. Runaway loops and recursion are stopped safely.
           </div>
         </details>
+        </div>
       </div>
     </main>
   );

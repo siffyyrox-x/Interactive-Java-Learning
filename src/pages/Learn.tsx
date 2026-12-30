@@ -15,9 +15,9 @@ export function LearnIndex() {
       <h1>The whole syllabus, one topic at a time</h1>
       <p className="lede">Work through the topics in order. Each one is split into short sections, and every section has something to play with — then a worked exam problem and practice questions of the same kind.</p>
       <h3 className="rule">Midterm · topics 1–9</h3>
-      <div className="grid2">{MID_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
+      <div className="cards">{MID_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
       <h3 className="rule">Final · topics 10–15</h3>
-      <div className="grid2">{FINAL_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
+      <div className="cards">{FINAL_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
     </main>
   );
 }
@@ -50,11 +50,15 @@ export function LessonPage({ topic, section }: { topic: TopicId; section?: strin
       <p className="lede">{t.goal}</p>
       {idx === 0 && <p>{lesson.intro}</p>}
 
+      <div className="with-side three">
+      <aside className="side">
+      <span className="eyebrow">Sections</span>
       <nav className="chips" aria-label="Sections">
         {lesson.sections.map((s, k) => (
           <a key={s.id} href={href('learn', topic, s.id)} className={`chip${k === idx ? ' current' : ''}${done.has(s.id) ? ' done' : ''}`} aria-current={k === idx ? 'step' : undefined}>{k + 1}. {s.title}</a>
         ))}
       </nav>
+      </aside>
 
       <article className="card">
         <span className="eyebrow">Section {idx + 1} of {lesson.sections.length}</span>
@@ -67,7 +71,7 @@ export function LessonPage({ topic, section }: { topic: TopicId; section?: strin
         </div>
       </article>
 
-      <section id="practice-list" style={{ marginTop: 28 }}>
+      <section id="practice-list" className="rail">
         <div className="spread">
           <h3 className="rule first" style={{ margin: 0 }}>Practice · {t.short}</h3>
           <a className="small" href={href('practice', topic)}>Open with filters →</a>
@@ -79,6 +83,7 @@ export function LessonPage({ topic, section }: { topic: TopicId; section?: strin
           {nextTopic ? <a className="btn quiet sm" href={href('learn', nextTopic.id)}>{nextTopic.title} →</a> : <a className="btn quiet sm" href={href('final')}>Final exam prep →</a>}
         </div>
       </section>
+      </div>
     </main>
   );
 }

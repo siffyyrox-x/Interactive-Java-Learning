@@ -24,24 +24,22 @@ export function TopBar({ page }: { page: string }) {
   return (
     <header className="topbar">
       <div className="wrap">
-        <div className="topbar-row">
-          <a className="brand" href={href('home')}><b>CSE110</b><span>Interactive Java Learning Lab</span></a>
+          <a className="brand" href={href('home')}><span className="logo" aria-hidden="true">C</span><b>CSE110</b><span>Interactive Java Learning Lab</span></a>
+          <nav className="tabbar" aria-label="Main">
+            {GROUPS.map((g, k) => (
+              <div className="tabgroup" key={k}>
+                {g.map(([id, label]) => <a key={id} className={`tab${active === id ? ' active' : ''}`} href={href(id)} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
+              </div>
+            ))}
+          </nav>
           <div className="counter">
-            <span title="Problems solved on this browser"><strong>{o.solved}</strong>/{o.total} solved</span>
+            <span className="solved-pill" title="Problems solved on this browser"><strong>{o.solved}</strong>/{o.total} solved</span>
             <button className="icon-btn" onClick={() => actions.setTheme(p.theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${p.theme === 'dark' ? 'light' : 'dark'} theme`} title="Theme">
               {p.theme === 'dark'
                 ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
                 : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>}
             </button>
           </div>
-        </div>
-        <nav className="tabbar" aria-label="Main">
-          {GROUPS.map((g, k) => (
-            <div className="tabgroup" key={k}>
-              {g.map(([id, label]) => <a key={id} className={`tab${active === id ? ' active' : ''}`} href={href(id)} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
-            </div>
-          ))}
-        </nav>
         <div className="track" role="progressbar" aria-valuenow={o.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Overall progress"><i style={{ width: `${o.pct}%` }} /></div>
       </div>
     </header>

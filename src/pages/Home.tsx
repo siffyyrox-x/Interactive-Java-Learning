@@ -6,6 +6,9 @@ import { LESSONS } from '../lessons';
 import { overallProgress } from '../components/Shell';
 import { Visualizer } from '../components/Visualizer';
 import { java, type Topic } from '../content/model';
+import { EXAM_SETS } from '../content/exams';
+
+const EXAM_COUNT = EXAM_SETS.filter(s => typeof s.problems !== 'function').length;
 
 const DEMO = java`
   public class Main {
@@ -48,20 +51,24 @@ export function Home() {
   const lastP = p.lastProblem ? problemById(p.lastProblem) : null;
   const next = [...MID_TOPICS, ...FINAL_TOPICS].find(t => (p.sections[t.id] ?? []).length < LESSONS[t.id].sections.length);
   return (
-    <main className="wrap">
-      <section className="hero" style={{ marginBottom: 28 }}>
-        <span className="eyebrow">// CSE110 · Java from zero to exam-ready</span>
-        <h1>See every line of Java run.</h1>
-        <p className="lede">Fifteen topics, each with its own interactive visualizations, and {PROBLEMS.length} long-form practice problems written in the style of real midterm and final papers — flowcharts, digit checksums, trace tables, array builders, String processing and recursion tracing. Everything runs in your browser.</p>
-        <div className="big-actions" style={{ marginTop: 18 }}>
-          <a className="btn" href={href('learn', next?.id ?? 'flowcharts')}>{o.doneSections ? 'Continue learning' : 'Start learning'} →</a>
-          <a className="btn quiet" href={href('midterm')}>Midterm path</a>
-          <a className="btn quiet" href={href('final')}>Final path</a>
+    <>
+    <section className="hero-band">
+      <div className="wrap">
+        <div>
+          <span className="eyebrow">// CSE110 · Java from zero to exam-ready</span>
+          <h1>See <em>every line</em> of Java run.</h1>
+          <p className="lede">Fifteen topics, each with its own interactive visualizations, and {PROBLEMS.length} long-form practice problems written in the style of real midterm and final papers — flowcharts, digit checksums, trace tables, array builders, String processing, error fixing and recursion tracing. Everything runs in your browser.</p>
+          <div className="big-actions" style={{ marginTop: 22 }}>
+            <a className="btn" href={href('learn', next?.id ?? 'flowcharts')}>{o.doneSections ? 'Continue learning' : 'Start learning'} →</a>
+            <a className="btn quiet" href={href('midterm')}>Midterm path</a>
+            <a className="btn quiet" href={href('final')}>Final path</a>
+          </div>
         </div>
-      </section>
-
-      <div className="stack">
         <Visualizer source={DEMO} title="Try it — press play" footer={<p className="tiny muted" style={{ margin: '8px 12px 10px' }}>This is the engine behind every lesson and every solution: a Java interpreter that runs here, step by step, showing variables, output, loops, arrays and the call stack.</p>} />
+      </div>
+    </section>
+    <main className="wrap">
+      <div className="stack">
 
         {(lastT || lastP) && (
           <div className="card tight">
@@ -73,16 +80,17 @@ export function Home() {
           </div>
         )}
 
-        <div className="grid3">
+        <div className="stats">
           <div className="card tight"><span className="eyebrow">Solved</span><div className="stat">{o.solved}<span className="muted small"> / {o.total}</span></div></div>
           <div className="card tight"><span className="eyebrow">Lesson sections</span><div className="stat">{o.doneSections}<span className="muted small"> / {o.totalSections}</span></div></div>
           <div className="card tight"><span className="eyebrow">Day streak</span><div className="stat">{p.streak.days}</div></div>
+          <a className="card tight lift" href={href('test')} style={{ textDecoration: 'none', color: 'inherit' }}><span className="eyebrow">Mock papers</span><div className="stat">{EXAM_COUNT}<span className="muted small"> ready</span></div></a>
         </div>
 
         <h3 className="rule">Midterm syllabus</h3>
-        <div className="grid2">{MID_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
+        <div className="cards">{MID_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
         <h3 className="rule">Final syllabus</h3>
-        <div className="grid2">{FINAL_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
+        <div className="cards">{FINAL_TOPICS.map(t => <TopicCard key={t.id} t={t} />)}</div>
 
         <h3 className="rule">How it works</h3>
         <ol className="steps">
@@ -92,5 +100,6 @@ export function Home() {
         </ol>
       </div>
     </main>
+    </>
   );
 }

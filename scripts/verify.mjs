@@ -34,7 +34,9 @@ for (const p of PROBLEMS) {
   const c = engine.compileJava(p.solution);
   ok(c.ok, `${p.id}: reference does not compile — ${c.error?.message}`);
   if (!c.ok) continue;
-  if (p.starter) ok(engine.compileJava(p.starter).ok, `${p.id}: starter does not compile`);
+  const fixTask = (p.tags ?? []).includes('fix the code');
+  if (p.starter && !fixTask) ok(engine.compileJava(p.starter).ok, `${p.id}: starter does not compile`);
+  if (fixTask) ok(p.starter && !engine.compileJava(p.starter).ok, `${p.id}: a fix-the-code starter should not compile as given`);
   const inputs = p.kind === 'code' || p.kind === 'flowchart' ? [...(p.samples ?? []).map(s => s.input), ...(p.tests ?? [])] : [p.samples?.[0]?.input ?? ''];
   if (!inputs.length) inputs.push('');
   inputs.forEach((input, i) => {
@@ -88,7 +90,7 @@ ok(snippets.length > 50, `only ${snippets.length} runnable lesson snippets found
 for (const set of exams.EXAM_SETS) {
   for (let k = 0; k < (typeof set.problems === 'function' ? 5 : 1); k++) {
     const ps = exams.resolveProblems(set);
-    ok(ps.length === 3, `${set.id}: resolves to ${ps.length} problems`);
+    ok(ps.length === 3 || ps.length === 4, `${set.id}: resolves to ${ps.length} problems`);
   }
 }
 for (const t of [...TOPICS.map(t => t.id), 'tracing-mix']) ok(exams.resolveProblems(exams.drillSet(t)).length >= 3, `drill ${t} too small`);

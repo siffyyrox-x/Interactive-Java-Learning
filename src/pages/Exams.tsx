@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { href, go } from '../lib/router';
 import { actions, useProgress } from '../lib/progress';
 import { MID_TOPICS, FINAL_TOPICS, topicById } from '../content/topics';
-import { problemsForTopic } from '../content/problems';
+import { problemsForTopic, problemById } from '../content/problems';
 import { EXAM_SETS, examSetById, resolveProblems, scoreAnswer, type Answer, type QuestionScore } from '../content/exams';
 import type { Problem } from '../content/model';
 import { ProblemHeader, ProblemStatement } from '../components/ProblemView';
@@ -21,11 +21,12 @@ const BLUEPRINT = {
     ],
   },
   final: {
-    title: 'Final', lede: 'Longer programs on arrays and Strings, plus recursion tracing. Mocks mix the three.',
+    title: 'Final', lede: 'Longer programs on Strings and arrays, an error-fixing task and a method or recursion trace. Sets 5–8 follow the four-question layout; the earlier sets use three questions.',
     parts: [
-      ['Array building', '10 marks', 'Create a new array by filtering, partitioning, rotating or de-duplicating — keeping order.', 'array-build'],
       ['String processing', '10 marks', 'Walk a String character by character: embedded numbers, keepers, simplification.', 'strings'],
-      ['Recursion tracing', '10 marks', 'Write the exact output of a recursive program, including lines printed on the way back.', 'recursion'],
+      ['Array problem', '10 marks', 'Search, count or build a new array by filtering, ranking, merging or de-duplicating — keeping order.', 'array-build'],
+      ['Find and fix the errors', '5 marks', 'A short method-based program with 4 errors and 2 missing parts. Fix it so it prints the expected pattern.', 'methods'],
+      ['Method or recursion tracing', '5 marks', 'Write the exact output of a program with methods, including lines printed on the way back.', 'recursion'],
     ],
   },
 } as const;
@@ -43,7 +44,7 @@ export function PrepPage({ exam }: { exam: 'mid' | 'final' }) {
       <p className="lede">{b.lede}</p>
 
       <h3 className="rule">What the paper looks like</h3>
-      <div className="stack">
+      <div className="cards">
         {b.parts.map(([name, marks, what, topic]) => (
           <div className="card tight" key={name}>
             <div className="spread"><h4 style={{ margin: 0 }}>{name}</h4><span className="tag amber">{marks}</span></div>
@@ -110,10 +111,10 @@ export function TestHub() {
       <span className="eyebrow">Test yourself</span>
       <h1>Mock papers and drills</h1>
       <p className="lede">Sit a full paper with a timer, or a short drill on one topic. Answers are marked the way an examiner would: partial marks for each test passed, each table cell and each output line.</p>
-      <h3 className="rule">Midterm papers</h3>
-      <ExamList sets={EXAM_SETS.filter(s => s.kind === 'mid')} />
-      <h3 className="rule">Final papers</h3>
-      <ExamList sets={EXAM_SETS.filter(s => s.kind === 'final')} />
+      <div className="cols2">
+        <div><h3 className="rule">Midterm papers</h3><ExamList sets={EXAM_SETS.filter(s => s.kind === 'mid')} /></div>
+        <div><h3 className="rule">Final papers</h3><ExamList sets={EXAM_SETS.filter(s => s.kind === 'final')} /></div>
+      </div>
       <h3 className="rule">Quick drills</h3>
       <div className="chips">
         <a className="chip" href={href('exam', 'drill-tracing-mix')}>Exact output ×6</a>
@@ -191,7 +192,7 @@ export function ExamPage({ id }: { id: string }) {
       <p className="lede">{set.blurb || 'A short randomised drill.'}</p>
       <div className="card">
         <ul className="dots">
-          <li>{typeof set.problems === 'function' ? 'Questions are drawn at random when you start.' : `${set.problems.length} questions, ${set.problems.length * 10} marks.`}</li>
+          <li>{typeof set.problems === 'function' ? 'Questions are drawn at random when you start.' : `${set.problems.length} questions, ${set.problems.reduce((m, id) => m + (problemById(id)?.marks ?? 0), 0)} marks.`}</li>
           <li>Code answers run against hidden tests. Trace tables are marked cell by cell. You get partial marks.</li>
           <li>No hints or solutions during the paper. After you submit, every question can be replayed step by step.</li>
         </ul>
@@ -226,20 +227,24 @@ export function ExamPage({ id }: { id: string }) {
   const answered = (x: Problem) => { const v = answers[x.id]; return x.kind === 'trace-table' ? Object.values(v?.trace?.cells ?? {}).some(c => c.trim()) : x.kind === 'trace-output' ? !!v?.output?.trim() : (v?.code ?? '').trim() !== (x.starter ?? '').trim(); };
   return (
     <main className="wrap">
-      <div className="card tight" style={{ position: 'sticky', top: 96, zIndex: 5, marginBottom: 16 }}>
+      <div className="card tight exam-bar">
         <div className="spread">
           <div className="qnav">{probs.map((x, k) => <button key={x.id} className={`chip${k === cur ? ' current' : ''}${answered(x) ? ' done' : ''}`} onClick={() => setCur(k)}>Q{k + 1}</button>)}</div>
           <span className={`timer${timed && left < 300 ? ' low' : ''}`}>{timed ? fmt(Math.max(0, left)) : fmt(elapsed)}</span>
           <button className="btn sm" onClick={() => { if (confirm('Submit the paper for marking?')) finish(); }}>Submit</button>
         </div>
       </div>
-      <div className="card" key={q.id}>
+      <div className={`split${q.kind === 'flowchart' ? ' wide-left' : ''}`} key={q.id}>
+      <div className="card pane-left">
         <ProblemHeader p={q} index={`Q${cur + 1} of ${probs.length}`} />
         <ProblemStatement p={q} />
+      </div>
+      <div className="card">
         <h3>Your answer</h3>
         {q.kind === 'trace-table' ? <TraceTable solution={q.solution} vars={q.traceVars ?? []} value={a.trace ?? emptyTrace()} onChange={t => setA({ trace: t })} />
           : q.kind === 'trace-output' ? <OutputAnswer expected="" value={a.output ?? ''} onChange={o => setA({ output: o })} checked={false} />
           : <CodeEditor value={a.code ?? ''} onChange={c => setA({ code: c })} title="Main.java" />}
+      </div>
       </div>
       <div className="spread" style={{ marginTop: 14 }}>
         {cur > 0 ? <button className="btn quiet" onClick={() => setCur(cur - 1)}>← Q{cur}</button> : <span />}

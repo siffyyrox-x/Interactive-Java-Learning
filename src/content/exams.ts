@@ -18,6 +18,9 @@ export const EXAM_SETS: ExamSet[] = [
   { id: 'mid-4', kind: 'mid', title: 'Midterm Mock — Set 4', blurb: 'Delivery flowchart · square-sum checksum · for-loop trace', minutes: 75, problems: ['fc-delivery', 'dg-square-sum', 'tr-mock-set4'] },
   { id: 'mid-5', kind: 'mid', title: 'Midterm Mock — Set 5', blurb: 'Printing flowchart · product checksum · alternating-mode trace', minutes: 75, problems: ['fc-printing', 'dg-product-checksum', 'tr-mock-set5'] },
   { id: 'mid-past', kind: 'mid', title: 'Midterm — Past-Paper Style', blurb: 'Family trip flowchart · merge-last-two checksum · modulus trace', minutes: 75, problems: ['fc-family-trip', 'dg-merge-checksum', 'tr-real-midterm'] },
+  { id: 'mid-6', kind: 'mid', title: 'Midterm Mock — Set 6', blurb: 'Electricity bill flowchart · product-code checksum · for-loop output trace', minutes: 60, problems: ['fc-electric-wallet', 'dg-product-code', 'tr-practice-a'] },
+  { id: 'mid-7', kind: 'mid', title: 'Midterm Mock — Set 7', blurb: 'Savings flowchart with a loop · parking lot charges · while/for output trace', minutes: 60, problems: ['fc-savings-bonus', 'lp-parking-lot', 'tr-practice-b'] },
+  { id: 'mid-8', kind: 'mid', title: 'Midterm Mock — Set 8', blurb: 'Ride booking flowchart · zigzag number triangle · do-while output trace', minutes: 60, problems: ['fc-ride-booking', 'nl-zigzag-hidden', 'tr-practice-c'] },
   {
     id: 'mid-random', kind: 'mid', title: 'Midterm — Random Paper', blurb: 'A fresh three-question paper drawn from the bank every time', minutes: 75,
     problems: () => [pick(ids(p => p.topic === 'flowcharts')), pick(ids(p => p.topic === 'digits' && p.difficulty === 'Exam')), pick(ids(p => p.kind === 'trace-table'))],
@@ -26,6 +29,10 @@ export const EXAM_SETS: ExamSet[] = [
   { id: 'final-2', kind: 'final', title: 'Final Mock — Set 2', blurb: 'Negatives to the end · signed embedded sum · recursion trace', minutes: 90, problems: ['ab-negatives-last', 'st-signed-sum', 'rc-mock2'] },
   { id: 'final-3', kind: 'final', title: 'Final Mock — Set 3', blurb: 'Closest pair · simplify x-terms · recursion trace', minutes: 90, problems: ['ar-closest-pair', 'st-simplify-terms', 'rc-mock3'] },
   { id: 'final-4', kind: 'final', title: 'Final Mock — Methods Paper', blurb: 'Marks analyzer · rotate right with a method · two-call recursion', minutes: 90, problems: ['me-marks-analyzer', 'me-rotate-right', 'rc-mystery'] },
+  { id: 'final-5', kind: 'final', title: 'Final Mock — Set 5', blurb: 'Simplify x-terms · rank array · fix the code · recursion trace', minutes: 90, problems: ['st-simplify-terms', 'ab-rank-array', 'me-fix-hollow-triangle', 'rc-trace-mock-a'] },
+  { id: 'final-6', kind: 'final', title: 'Final Mock — Set 6', blurb: 'Shopping list report · best window of k · fix the code · array method trace', minutes: 90, problems: ['st-shopping-list', 'ar-best-window', 'me-fix-x-pattern', 'me-trace-mock-b'] },
+  { id: 'final-7', kind: 'final', title: 'Final Mock — Set 7', blurb: 'Word frequency · common elements · fix the code · String recursion trace', minutes: 90, problems: ['st-word-frequency', 'ar-common', 'me-fix-pyramid', 'rc-trace-mock-c'] },
+  { id: 'final-8', kind: 'final', title: 'Final Mock — Set 8', blurb: 'Binary addition · next greater element · fix the code · loop and method trace', minutes: 90, problems: ['st-binary-add', 'ab-next-greater', 'me-fix-bit-triangle', 'me-trace-mock-d'] },
   {
     id: 'final-random', kind: 'final', title: 'Final — Random Paper', blurb: 'Array building, a String problem and a recursion trace, drawn fresh', minutes: 90,
     problems: () => [pick(ids(p => p.topic === 'array-build')), pick(ids(p => p.topic === 'strings' && p.kind === 'code' && p.difficulty !== 'Warm-up')), pick(ids(p => p.topic === 'recursion' && p.kind !== 'code'))],
