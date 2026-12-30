@@ -1,53 +1,50 @@
 /* ==========================================================================
-   Learning-platform theme: navy, white and yellow, full-width layouts.
+   Learning-platform theme: black, white and yellow, full-width layouts.
    Loaded after app.css, so every rule here overrides the original tokens
    and widths while keeping all component class names unchanged.
    ========================================================================== */
+/* Light: soft grey page, white cards, black ink. Dark: Facebook-style blacks. */
 :root, :root[data-theme="light"] {
-  --navy: #10162F; --navy-2: #1A2147; --yellow: #FFD300; --hyper: #3A10E5;
-  --ground: #F7F4EF; --surface: #FFFFFF; --surface-2: #F1EDE6;
-  --ink: #10162F; --muted: #4B5170; --line: #D8D2C7; --line-soft: #E8E3DA;
-  --pen: #3A10E5; --pen-soft: #ECE8FF; --on-pen: #FFFFFF;
+  --bar: #18191A; --bar-2: #242526; --yellow: #FFD300;
+  --ground: #F0F2F5; --surface: #FFFFFF; --surface-2: #F5F6F7;
+  --ink: #1C1E21; --muted: #65676B; --line: #CED0D4; --line-soft: #E4E6EB;
+  --pen: #1C1E21; --pen-soft: #E4E6EB; --on-pen: #FFFFFF;
   --red: #C02B1E; --red-soft: #FCE9E6;
   --green: #0B7A4B; --green-soft: #E1F4EA;
   --amber: #8A5B00; --amber-soft: #FBF1DA;
   --violet: #6B3FA0; --violet-soft: #F0E9F8;
-  --console: #F1EDE6; --console-ink: #10162F;
-  --pop: #10162F;
+  --console: #F0F2F5; --console-ink: #1C1E21;
+  --pop: #1C1E21;
   --shadow: none;
-  --serif: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #10162F; --surface: #161D3B; --surface-2: #1F2749;
-    --ink: #FFFFFF; --muted: #B3B8D4; --line: #2E3762; --line-soft: #252D54;
-    --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .13); --on-pen: #10162F;
-    --red: #FF7A6B; --red-soft: #3A1F2A; --green: #4FE0A0; --green-soft: #133A35;
-    --amber: #FFB454; --amber-soft: #3A2F22; --violet: #C7A6FF; --violet-soft: #2A2450;
-    --console: #0B1024; --console-ink: #E8EAF6; --pop: #FFD300;
+    --bar: #242526; --bar-2: #3A3B3C;
+    --ground: #18191A; --surface: #242526; --surface-2: #3A3B3C;
+    --ink: #E4E6EB; --muted: #B0B3B8; --line: #3E4042; --line-soft: #303133;
+    --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #18191A;
+    --red: #FF7A6B; --red-soft: #3A2626; --green: #4FE0A0; --green-soft: #1E3A2E;
+    --amber: #FFB454; --amber-soft: #3A3022; --violet: #C7A6FF; --violet-soft: #2E2840;
+    --console: #18191A; --console-ink: #E4E6EB; --pop: #FFD300;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #10162F; --surface: #161D3B; --surface-2: #1F2749;
-  --ink: #FFFFFF; --muted: #B3B8D4; --line: #2E3762; --line-soft: #252D54;
-  --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .13); --on-pen: #10162F;
-  --red: #FF7A6B; --red-soft: #3A1F2A; --green: #4FE0A0; --green-soft: #133A35;
-  --amber: #FFB454; --amber-soft: #3A2F22; --violet: #C7A6FF; --violet-soft: #2A2450;
-  --console: #0B1024; --console-ink: #E8EAF6; --pop: #FFD300;
+  --bar: #242526; --bar-2: #3A3B3C;
+  --ground: #18191A; --surface: #242526; --surface-2: #3A3B3C;
+  --ink: #E4E6EB; --muted: #B0B3B8; --line: #3E4042; --line-soft: #303133;
+  --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #18191A;
+  --red: #FF7A6B; --red-soft: #3A2626; --green: #4FE0A0; --green-soft: #1E3A2E;
+  --amber: #FFB454; --amber-soft: #3A3022; --violet: #C7A6FF; --violet-soft: #2E2840;
+  --console: #18191A; --console-ink: #E4E6EB; --pop: #FFD300;
   color-scheme: dark;
 }
 
 /* ------------------------------------------------------------------ type */
 body { font-size: 17px; }
-h1, h2, .display, h4 { font-family: var(--sans); letter-spacing: -.02em; }
-h1 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; }
-h2 { font-size: 28px; font-weight: 800; }
-h4 { font-weight: 700; }
+h1 { font-size: clamp(32px, 3.2vw, 44px); }
 .lede { max-width: 78ch; }
-.stat { font-family: var(--sans); font-weight: 800; }
 .card h3, h3.rule { font-family: var(--mono); color: var(--ink); letter-spacing: .08em; }
 .card h3::before, h3.rule::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--pop); margin-right: 10px; vertical-align: 1px; }
 
@@ -56,16 +53,16 @@ h4 { font-weight: 700; }
 main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 220px); }
 
 /* ------------------------------------------------------------------ header */
-.topbar { background: var(--navy); border-bottom: 0; backdrop-filter: none; color: #fff; }
+.topbar { background: var(--bar); border-bottom: 0; backdrop-filter: none; color: #fff; }
 .topbar .wrap { flex-direction: row; align-items: stretch; gap: 22px; padding-top: 0; height: 64px; position: relative; }
 .brand { align-items: center; gap: 10px; color: #fff; flex: none; }
-.brand .logo { width: 34px; height: 34px; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font: 800 19px/1 var(--sans); border-radius: 4px; }
-.brand b { font-family: var(--sans); font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.brand .logo { width: 34px; height: 34px; background: var(--yellow); color: #18191A; display: grid; place-items: center; font: 700 21px/1 var(--serif); border-radius: 4px; }
+.brand b { color: #fff; }
 .brand span { color: rgba(255,255,255,.62); font-size: 10.5px; }
 .tabbar { flex: 1; align-items: stretch; gap: 2px; padding: 0; min-width: 0; }
 .tabgroup { background: transparent; border: 0; border-radius: 0; padding: 0; gap: 0; align-items: stretch; }
 .tabgroup + .tabgroup { border-left: 1px solid rgba(255,255,255,.14); margin-left: 6px; padding-left: 6px; }
-.tab { font-family: var(--sans); font-size: 15.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.78); border-radius: 0; padding: 0 14px; display: flex; align-items: center; }
+.tab { font-size: 12.5px; color: rgba(255,255,255,.78); border-radius: 0; padding: 0 14px; display: flex; align-items: center; }
 .tab:hover { color: #fff; background: rgba(255,255,255,.06); }
 .tab.active { background: transparent; color: #fff; box-shadow: inset 0 -4px 0 var(--yellow); }
 .counter { color: rgba(255,255,255,.7); align-self: center; flex: none; }
@@ -87,29 +84,29 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
 .list > a:hover { background: var(--pen-soft); }
 
 /* ------------------------------------------------------------------ buttons + chips */
-.btn { border-radius: 4px; font-family: var(--sans); font-weight: 700; padding: 12px 22px; transition: transform .12s ease, box-shadow .12s ease, background .12s; }
+.btn { border-radius: 4px; padding: 12px 22px; transition: transform .12s ease, box-shadow .12s ease, background .12s; }
 .btn:hover { filter: none; transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--ink); }
 .btn:active { transform: none; box-shadow: none; }
 .btn:disabled:hover { transform: none; box-shadow: none; }
 .btn.ghost:hover, .btn.quiet:hover { box-shadow: 2px 2px 0 var(--pop); }
 .btn.quiet { border-color: var(--ink); }
-.chip { font-family: var(--sans); font-size: 14px; font-weight: 600; border-radius: 4px; padding: 5px 12px; }
+.chip { border-radius: 4px; padding: 5px 12px; }
 .chip.current { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 .chip.current.done::before { color: var(--ground); }
 .tag { border-radius: 4px; }
 
 /* ------------------------------------------------------------------ home hero */
-.hero-band { background: var(--navy); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+.hero-band { background: var(--bar); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
 .hero-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: 56px; padding-bottom: 56px; }
 .hero-band h1 { color: #fff; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.04; }
-.hero-band h1 em { font-style: normal; color: var(--navy); background: var(--yellow); padding: 0 .18em; }
+.hero-band h1 em { font-style: normal; color: #18191A; background: var(--yellow); padding: 0 .18em; }
 .hero-band .lede { color: rgba(255,255,255,.78); }
 .hero-band .eyebrow { color: var(--yellow); }
-.hero-band .btn { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.hero-band .btn { background: var(--yellow); border-color: var(--yellow); color: #18191A; }
 .hero-band .btn:hover { box-shadow: 3px 3px 0 #fff; }
 .hero-band .btn.quiet { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .hero-band .big-actions { grid-template-columns: repeat(3, auto); justify-content: start; }
-.hero-band .viz { box-shadow: 8px 8px 0 var(--yellow); border-color: #fff; }
+.hero-band .viz { box-shadow: 8px 8px 0 var(--yellow); border-color: #fff; color: var(--ink); }
 
 /* ------------------------------------------------------------------ grids */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
@@ -138,7 +135,7 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
 .exam-bar { position: sticky; top: 76px; z-index: 5; margin-bottom: 16px; }
 
 /* ------------------------------------------------------------------ footer */
-.footer { background: var(--navy); color: rgba(255,255,255,.72); border-top: 0; padding: 30px 0 40px; }
+.footer { background: var(--bar); color: rgba(255,255,255,.72); border-top: 0; padding: 30px 0 40px; }
 .footer strong { color: #fff; }
 .footer a { color: var(--yellow); }
 .footer .eyebrow { color: rgba(255,255,255,.55); }
@@ -159,7 +156,7 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topbar .wrap { gap: 12px; }
   .brand span { display: none; }
-  .tab { padding: 0 10px; font-size: 14.5px; }
+  .tab { padding: 0 10px; font-size: 11.5px; }
 }
 @media (max-width: 760px) {
   .topbar .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; row-gap: 0; }
