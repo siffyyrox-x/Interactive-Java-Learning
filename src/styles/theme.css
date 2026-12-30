@@ -3,41 +3,41 @@
    Loaded after app.css, so every rule here overrides the original tokens
    and widths while keeping all component class names unchanged.
    ========================================================================== */
-/* Light: soft grey page, white cards, black ink. Dark: Facebook-style blacks. */
+/* Light: soft grey page, white cards, near-black ink. Dark: deep black, high-contrast text. */
 :root, :root[data-theme="light"] {
-  --bar: #18191A; --bar-2: #242526; --yellow: #FFD300;
+  --bar: #0B0B0C; --bar-2: #151517; --yellow: #FFD300;
   --ground: #F0F2F5; --surface: #FFFFFF; --surface-2: #F5F6F7;
-  --ink: #1C1E21; --muted: #65676B; --line: #CED0D4; --line-soft: #E4E6EB;
-  --pen: #1C1E21; --pen-soft: #E4E6EB; --on-pen: #FFFFFF;
+  --ink: #111214; --muted: #55585E; --line: #CED0D4; --line-soft: #E4E6EB;
+  --pen: #111214; --pen-soft: #E4E6EB; --on-pen: #FFFFFF;
   --red: #C02B1E; --red-soft: #FCE9E6;
   --green: #0B7A4B; --green-soft: #E1F4EA;
   --amber: #8A5B00; --amber-soft: #FBF1DA;
   --violet: #6B3FA0; --violet-soft: #F0E9F8;
-  --console: #F0F2F5; --console-ink: #1C1E21;
-  --pop: #1C1E21;
+  --console: #F0F2F5; --console-ink: #111214;
+  --pop: #111214;
   --shadow: none;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bar: #242526; --bar-2: #3A3B3C;
-    --ground: #18191A; --surface: #242526; --surface-2: #3A3B3C;
-    --ink: #E4E6EB; --muted: #B0B3B8; --line: #3E4042; --line-soft: #303133;
-    --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #18191A;
-    --red: #FF7A6B; --red-soft: #3A2626; --green: #4FE0A0; --green-soft: #1E3A2E;
-    --amber: #FFB454; --amber-soft: #3A3022; --violet: #C7A6FF; --violet-soft: #2E2840;
-    --console: #18191A; --console-ink: #E4E6EB; --pop: #FFD300;
+    --bar: #050506; --bar-2: #121214;
+    --ground: #0B0B0C; --surface: #151517; --surface-2: #1E1F22;
+    --ink: #F5F6F7; --muted: #B6BAC1; --line: #34363A; --line-soft: #26282B;
+    --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #0B0B0C;
+    --red: #FF8A7D; --red-soft: #2E1B1B; --green: #5BE3A8; --green-soft: #13281F;
+    --amber: #FFBE66; --amber-soft: #2B2316; --violet: #CDB2FF; --violet-soft: #221D33;
+    --console: #0B0B0C; --console-ink: #F5F6F7; --pop: #FFD300;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bar: #242526; --bar-2: #3A3B3C;
-  --ground: #18191A; --surface: #242526; --surface-2: #3A3B3C;
-  --ink: #E4E6EB; --muted: #B0B3B8; --line: #3E4042; --line-soft: #303133;
-  --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #18191A;
-  --red: #FF7A6B; --red-soft: #3A2626; --green: #4FE0A0; --green-soft: #1E3A2E;
-  --amber: #FFB454; --amber-soft: #3A3022; --violet: #C7A6FF; --violet-soft: #2E2840;
-  --console: #18191A; --console-ink: #E4E6EB; --pop: #FFD300;
+  --bar: #050506; --bar-2: #121214;
+  --ground: #0B0B0C; --surface: #151517; --surface-2: #1E1F22;
+  --ink: #F5F6F7; --muted: #B6BAC1; --line: #34363A; --line-soft: #26282B;
+  --pen: #FFD300; --pen-soft: rgba(255, 211, 0, .12); --on-pen: #0B0B0C;
+  --red: #FF8A7D; --red-soft: #2E1B1B; --green: #5BE3A8; --green-soft: #13281F;
+  --amber: #FFBE66; --amber-soft: #2B2316; --violet: #CDB2FF; --violet-soft: #221D33;
+  --console: #0B0B0C; --console-ink: #F5F6F7; --pop: #FFD300;
   color-scheme: dark;
 }
 
@@ -56,13 +56,13 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
 .topbar { background: var(--bar); border-bottom: 0; backdrop-filter: none; color: #fff; }
 .topbar .wrap { flex-direction: row; align-items: stretch; gap: 22px; padding-top: 0; height: 64px; position: relative; }
 .brand { align-items: center; gap: 10px; color: #fff; flex: none; }
-.brand .logo { width: 34px; height: 34px; background: var(--yellow); color: #18191A; display: grid; place-items: center; font: 700 21px/1 var(--serif); border-radius: 4px; }
+.brand .logo { width: 34px; height: 34px; background: var(--yellow); color: #0B0B0C; display: grid; place-items: center; font: 700 21px/1 var(--serif); border-radius: 4px; }
 .brand b { color: #fff; }
 .brand span { color: rgba(255,255,255,.62); font-size: 10.5px; }
 .tabbar { flex: 1; align-items: stretch; gap: 2px; padding: 0; min-width: 0; }
 .tabgroup { background: transparent; border: 0; border-radius: 0; padding: 0; gap: 0; align-items: stretch; }
 .tabgroup + .tabgroup { border-left: 1px solid rgba(255,255,255,.14); margin-left: 6px; padding-left: 6px; }
-.tab { font-size: 12.5px; color: rgba(255,255,255,.78); border-radius: 0; padding: 0 14px; display: flex; align-items: center; }
+.tab { font-size: 12.5px; color: rgba(255,255,255,.86); border-radius: 0; padding: 0 14px; display: flex; align-items: center; }
 .tab:hover { color: #fff; background: rgba(255,255,255,.06); }
 .tab.active { background: transparent; color: #fff; box-shadow: inset 0 -4px 0 var(--yellow); }
 .counter { color: rgba(255,255,255,.7); align-self: center; flex: none; }
@@ -99,10 +99,10 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
 .hero-band { background: var(--bar); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
 .hero-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: 56px; padding-bottom: 56px; }
 .hero-band h1 { color: #fff; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.04; }
-.hero-band h1 em { font-style: normal; color: #18191A; background: var(--yellow); padding: 0 .18em; }
-.hero-band .lede { color: rgba(255,255,255,.78); }
+.hero-band h1 em { font-style: normal; color: #0B0B0C; background: var(--yellow); padding: 0 .18em; }
+.hero-band .lede { color: rgba(255,255,255,.88); }
 .hero-band .eyebrow { color: var(--yellow); }
-.hero-band .btn { background: var(--yellow); border-color: var(--yellow); color: #18191A; }
+.hero-band .btn { background: var(--yellow); border-color: var(--yellow); color: #0B0B0C; }
 .hero-band .btn:hover { box-shadow: 3px 3px 0 #fff; }
 .hero-band .btn.quiet { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .hero-band .big-actions { grid-template-columns: repeat(3, auto); justify-content: start; }
@@ -135,7 +135,7 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: calc(100vh - 22
 .exam-bar { position: sticky; top: 76px; z-index: 5; margin-bottom: 16px; }
 
 /* ------------------------------------------------------------------ footer */
-.footer { background: var(--bar); color: rgba(255,255,255,.72); border-top: 0; padding: 30px 0 40px; }
+.footer { background: var(--bar); color: rgba(255,255,255,.82); border-top: 0; padding: 30px 0 40px; }
 .footer strong { color: #fff; }
 .footer a { color: var(--yellow); }
 .footer .eyebrow { color: rgba(255,255,255,.55); }

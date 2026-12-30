@@ -20,7 +20,7 @@ export default function App() {
   const p = useProgress();
   useEffect(() => {
     document.documentElement.dataset.theme = p.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.theme === 'dark' ? '#242526' : '#18191A');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.theme === 'dark' ? '#050506' : '#0B0B0C');
   }, [p.theme]);
   const [a] = route.params;
   const isTopic = (x?: string): x is TopicId => !!x && TOPICS.some(t => t.id === x);
